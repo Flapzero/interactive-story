@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選択の間</title>
+  <style>
+    body {
+      background-color: #1a1a1a;
+      color: #f0f0f0;
+      font-family: 'Georgia', serif;
+      padding: 2em;
+      line-height: 1.8;
+    }
+    select, button {
+      font-size: 1em;
+      margin: 0.2em;
+      background-color: #333;
+      color: #fff;
+      border: none;
+      padding: 0.4em;
+    }
+  </style>
+</head>
+<body>
+  <h1>選択の間</h1>
+  <p>
+    あなたは  
+    <select id="role">
+      <option value="">（役割を選ぶ）</option>
+      <option value="役者">役者</option>
+      <option value="探偵">探偵</option>
+    </select> として、  
+    <select id="place">
+      <option value="">（場所を選ぶ）</option>
+      <option value="劇場">劇場</option>
+      <option value="図書館">図書館</option>
+    </select> に足を踏み入れた。
+  </p>
+
+  <button id="judgeBtn">選択を確定する</button>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const role = document.getElementById("role");
+      const place = document.getElementById("place");
+      const judgeBtn = document.getElementById("judgeBtn");
+
+      judgeBtn.addEventListener("click", function () {
+        const selectedRole = role.value;
+        const selectedPlace = place.value;
+
+        if (!selectedRole || !selectedPlace) {
+          alert("⚠️ 人物と場所を両方選んでください。物語は、あなたの決断を待っています。");
+          return;
+        }
+
+        if (selectedRole === "役者" && selectedPlace === "劇場") {
+          // ✅ 正解：ページ遷移
+          window.location.href = "https://escape-gs.com/test_correct/";
+        } else {
+          // ❌ 不正解：アラート表示
+          alert("🌫️ 不正解──空間がざわめき、あなたの選択を拒んだようだ…");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
